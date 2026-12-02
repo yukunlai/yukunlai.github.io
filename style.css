@@ -125,6 +125,46 @@ table:not(.frame) > tbody > tr > td > table.frame {
 	border: 1px solid #777;
 	background-color: #ccf;
 }
+.bibtex {
+	position: relative;
+	padding-right: 48px;
+	margin: 6px 0 4px;
+	white-space: pre-wrap;
+	font-family: Consolas, "Courier New", monospace;
+	font-size: 0.85em;
+	line-height: 1.45;
+	text-align: left;
+}
+/* Copy button in the top-right corner of each BibTeX box (added by script) */
+.bibcopy {
+	position: absolute;
+	top: 6px;
+	right: 6px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 30px;
+	padding: 0;
+	border: 1px solid #777;
+	border-radius: 4px;
+	background: #fff;
+	color: #333;
+	cursor: pointer;
+}
+.bibcopy:hover,
+.bibcopy:focus-visible {
+	color: #9900ff;
+	border-color: #9900ff;
+}
+.bibcopy.copied {
+	color: #1a7f37;
+	border-color: #1a7f37;
+}
+/* While a BibTeX box is open, keep the thumbnail beside its title */
+tr:has(> td > table.frame):has(> td .bibtex:not([style*="none"])) > td {
+	vertical-align: top;
+}
 
 /* Education table */
 .edu td {
